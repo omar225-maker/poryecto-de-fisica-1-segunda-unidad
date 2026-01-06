@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulación Interactiva de Conservación de Energía y Fricción - UNA Puno">
+    <title>Simulación Física - Conservación de Energía y Fricción</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Encabezado Institucional -->
+    <header class="header-institucional">
+        <div class="contenedor-header">
+            <h1>Universidad Nacional del Altiplano - Puno</h1>
+            <h2>Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas</h2>
+            <h3>Escuela Profesional de Ingeniería de Sistemas</h3>
+            <p class="titulo-proyecto">Análisis de la Conservación de la Energía y Disipación por Fricción en un Sistema Mecánico No Conservativo</p>
+            <div class="info-academica">
+                <p><strong>Curso:</strong> Física I</p>
+                <p><strong>Estudiante:</strong> Calsina Chua Yiyson Omar</p>
+                <p><strong>Docente:</strong> Lic. Carcausto Quispe Carlos</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="contenedor-principal">
+        
+        <!-- Panel de Control -->
+        <section class="panel-control" aria-label="Panel de Control de la Simulación">
+            <h2>Panel de Control</h2>
+            
+            <div class="grupo-control">
+                <label for="numero-vueltas">
+                    <strong>Número de Vueltas del Eje (n):</strong>
+                </label>
+                <input type="number" id="numero-vueltas" class="input-control" 
+                       value="3" min="1" max="50" step="1" 
+                       placeholder="Ingrese número de vueltas">
+                <small class="input-ayuda">Mínimo: 1 vuelta | Máximo: 50 vueltas</small>
+            </div>
+
+            <div class="grupo-control">
+                <label for="coeficiente-friccion">
+                    <strong>Coeficiente de Fricción (μₖ):</strong>
+                </label>
+                <input type="number" id="coeficiente-friccion" class="input-control" 
+                       value="4.45" min="0.01" max="10" step="0.01" 
+                       placeholder="Ingrese coeficiente μ">
+                <small class="input-ayuda">Valor experimental: 4.45 | Rango típico: 0.1 - 1.0</small>
+            </div>
+
+            <div class="grupo-control">
+                <button id="btn-iniciar" class="btn btn-primario">
+                    🚀 Iniciar Simulación
+                </button>
+                <button id="btn-reiniciar" class="btn btn-secundario">
+                    🔄 Reiniciar
+                </button>
+            </div>
+
+            <!-- Información de Parámetros Físicos -->
+            <div class="info-parametros">
+                <h3>Parámetros Físicos (Constantes)</h3>
+                <ul>
+                    <li><strong>Gravedad (Puno):</strong> <span class="valor">9.78 m/s²</span></li>
+                    <li><strong>Masa del sistema:</strong> <span class="valor">0.050 kg</span></li>
+                    <li><strong>Radio del eje:</strong> <span class="valor">0.03 m</span></li>
+                    <li><strong>Constante elástica (k):</strong> <span class="valor">24.5 N/m</span></li>
+                </ul>
+                <h3 class="subtitulo-parametros">Variables de Entrada</h3>
+                <ul>
+                    <li><strong>Vueltas (n):</strong> <span class="valor" id="param-vueltas">3</span></li>
+                    <li><strong>Coef. fricción (μₖ):</strong> <span class="valor" id="param-friccion">4.45</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Área de Visualización Canvas -->
+        <section class="area-visualizacion" aria-label="Área de Simulación Visual">
+            <h2>Simulación Visual</h2>
+            <div class="contenedor-canvas">
+                <canvas id="canvas-simulacion" width="900" height="350">
+                    Su navegador no soporta el elemento Canvas. Por favor, actualice su navegador.
+                </canvas>
+            </div>
+            
+            <!-- Leyenda de la simulación -->
+            <div class="leyenda-canvas">
+                <p><span class="indicador carrito"></span> Carrito del experimento</p>
+                <p><span class="indicador liga"></span> Liga elástica (energía almacenada)</p>
+                <p><span class="indicador friccion"></span> Superficie con fricción</p>
+            </div>
+        </section>
+
+        <!-- Calculadora de Coeficiente de Fricción -->
+        <section class="calculadora-friccion" aria-label="Calculadora de Coeficiente de Fricción">
+            <h2>🧮 Calculadora de Coeficiente de Fricción (μₖ)</h2>
+            <p class="descripcion-calculadora">
+                Calcula el coeficiente de fricción experimental a partir de los datos medidos en el laboratorio.
+                Usa la fórmula derivada del balance de energía: <strong>μₖ = (k × x²) / (2 × m × g × D)</strong>
+            </p>
+            
+            <div class="calculadora-grid">
+                <!-- Datos de entrada -->
+                <div class="calc-grupo">
+                    <label for="calc-vueltas">Número de Vueltas (n):</label>
+                    <input type="number" id="calc-vueltas" class="input-control" 
+                           value="3" min="1" max="50" step="1">
+                </div>
+                
+                <div class="calc-grupo">
+                    <label for="calc-distancia">Distancia Medida (cm):</label>
+                    <input type="number" id="calc-distancia" class="input-control" 
+                           value="10" min="0.1" max="500" step="0.1"
+                           placeholder="Distancia en centímetros">
+                </div>
+                
+                <div class="calc-grupo">
+                    <label for="calc-masa">Masa del Sistema (kg):</label>
+                    <input type="number" id="calc-masa" class="input-control" 
+                           value="0.050" min="0.001" max="10" step="0.001">
+                </div>
+                
+                <div class="calc-grupo">
+                    <label for="calc-radio">Radio del Eje (m):</label>
+                    <input type="number" id="calc-radio" class="input-control" 
+                           value="0.03" min="0.001" max="1" step="0.001">
+                </div>
+                
+                <div class="calc-grupo">
+                    <label for="calc-k">Constante Elástica k (N/m):</label>
+                    <input type="number" id="calc-k" class="input-control" 
+                           value="24.5" min="0.1" max="1000" step="0.1">
+                </div>
+                
+                <div class="calc-grupo">
+                    <label for="calc-g">Gravedad g (m/s²):</label>
+                    <input type="number" id="calc-g" class="input-control" 
+                           value="9.78" min="9" max="10" step="0.01">
+                </div>
+            </div>
+            
+            <div class="calc-acciones">
+                <button id="btn-calcular-mu" class="btn btn-primario">
+                    🔬 Calcular Coeficiente μₖ
+                </button>
+                <button id="btn-usar-mu" class="btn btn-secundario">
+                    ↗️ Usar en Simulación
+                </button>
+            </div>
+            
+            <!-- Resultado del cálculo -->
+            <div class="calc-resultado" id="calc-resultado">
+                <div class="resultado-principal">
+                    <h3>Coeficiente de Fricción Calculado</h3>
+                    <p class="valor-mu" id="valor-mu-calculado">μₖ = --</p>
+                </div>
+                <div class="resultado-detalles">
+                    <p><strong>Elongación:</strong> <span id="calc-elongacion-result">-- m</span></p>
+                    <p><strong>Energía Potencial:</strong> <span id="calc-energia-result">-- J</span></p>
+                    <p><strong>Fuerza Normal:</strong> <span id="calc-normal-result">-- N</span></p>
+                </div>
+                <div class="formula-usada">
+                    <p>Fórmula: μₖ = (0.5 × k × x²) / (m × g × D) = Uₑ / (N × D)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de Resultados -->
+        <section class="panel-resultados" aria-label="Resultados de la Simulación">
+            <h2>Resultados de la Simulación</h2>
+            
+            <!-- Sección: Parámetros de Entrada -->
+            <div class="seccion-resultados">
+                <h3 class="titulo-seccion">📐 Parámetros de Entrada</h3>
+                
+                <div class="tarjeta-resultado" id="resultado-elongacion">
+                    <h4>Elongación de la Liga (x)</h4>
+                    <p class="valor-resultado">-- cm</p>
+                    <p class="formula-pequena">x = n × 2πr</p>
+                </div>
+
+                <div class="tarjeta-resultado" id="resultado-normal">
+                    <h4>Fuerza Normal (N)</h4>
+                    <p class="valor-resultado">-- N</p>
+                    <p class="formula-pequena">N = m × g</p>
+                </div>
+            </div>
+
+            <!-- Sección: Cálculos Energéticos -->
+            <div class="seccion-resultados">
+                <h3 class="titulo-seccion">⚡ Cálculos Energéticos (Teorema Trabajo-Energía)</h3>
+                
+                <div class="tarjeta-resultado energia" id="resultado-energia">
+                    <h4>Energía Potencial Elástica (Uₑ)</h4>
+                    <p class="valor-resultado">-- J</p>
+                    <p class="formula-pequena">Uₑ = 0.5 × k × x²</p>
+                </div>
+
+                <div class="tarjeta-resultado energia" id="resultado-trabajo-elastico">
+                    <h4>Trabajo Elástico (Wₑₗ)</h4>
+                    <p class="valor-resultado">-- J</p>
+                    <p class="formula-pequena">Wₑₗ = Uₑ (positivo)</p>
+                </div>
+            </div>
+
+            <!-- Sección: Resultados Dinámicos -->
+            <div class="seccion-resultados">
+                <h3 class="titulo-seccion">🎯 Resultados Dinámicos</h3>
+                
+                <div class="tarjeta-resultado destacado" id="resultado-distancia">
+                    <h4>Distancia de Frenado (D)</h4>
+                    <p class="valor-resultado">-- cm</p>
+                    <p class="formula-pequena">D = (0.5 × k × x²) / (μₖ × N)</p>
+                </div>
+
+                <div class="tarjeta-resultado friccion" id="resultado-trabajo-friccion">
+                    <h4>Trabajo de Rozamiento (Wfr)</h4>
+                    <p class="valor-resultado">-- J</p>
+                    <p class="formula-pequena">Wfr = -Uₑ (disipación)</p>
+                </div>
+
+                <div class="tarjeta-resultado" id="resultado-fuerza-friccion">
+                    <h4>Fuerza de Rozamiento (fᵣ)</h4>
+                    <p class="valor-resultado">-- N</p>
+                    <p class="formula-pequena">fᵣ = |Wfr| / D</p>
+                </div>
+            </div>
+
+            <!-- Sección: Métricas de Movimiento -->
+            <div class="seccion-resultados">
+                <h3 class="titulo-seccion">⏱️ Métricas de Movimiento (Cinemática)</h3>
+                
+                <div class="tarjeta-resultado" id="resultado-tiempo">
+                    <h4>Tiempo de Desplazamiento (t)</h4>
+                    <p class="valor-resultado">-- s</p>
+                    <p class="formula-pequena">Tiempo hasta reposo</p>
+                </div>
+
+                <div class="tarjeta-resultado" id="resultado-velocidad-inicial">
+                    <h4>Velocidad Inicial (v₀)</h4>
+                    <p class="valor-resultado">-- m/s</p>
+                    <p class="formula-pequena">v₀ = √(2Uₑ/m)</p>
+                </div>
+
+                <div class="tarjeta-resultado" id="resultado-velocidad-media">
+                    <h4>Velocidad Media (vₘₑ𝒹)</h4>
+                    <p class="valor-resultado">-- m/s</p>
+                    <p class="formula-pequena">vₘₑ𝒹 = D / t</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="footer-academico">
+        <p>&copy; 2025 Universidad Nacional del Altiplano - Puno</p>
+        <p>Escuela Profesional de Ingeniería de Sistemas | Física I</p>
+        <p>Calsina Chua Yiyson Omar | Puno - Perú</p>
+    </footer>
+
+    <!-- Script JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
